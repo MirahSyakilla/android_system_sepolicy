@@ -619,6 +619,7 @@ neverallow {
   -system_server
   -apexd
   -init
+  -recovery
   -vold_prepare_subdirs
 } apex_uwb_data_file:dir no_rw_file_perms;
 neverallow {
@@ -627,5 +628,6 @@ neverallow {
   -system_server
   -apexd
   -init
+  -recovery
   -vold_prepare_subdirs
 } apex_uwb_data_file:file no_rw_file_perms;

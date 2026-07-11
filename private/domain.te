@@ -762,9 +762,9 @@ neverallow { domain userdebug_or_eng(`-shell') } nativetest_data_file:file no_x_
 
 neverallow { domain -shell -init -adbd } shell_test_data_file:file_class_set no_w_file_perms;
 neverallow { domain -shell -init -adbd } shell_test_data_file:dir no_w_dir_perms;
-neverallow { domain -shell -init -adbd -heapprofd -crash_dump } shell_test_data_file:file *;
+neverallow { domain -shell -init -adbd -heapprofd -crash_dump -recovery } shell_test_data_file:file *;
 neverallow heapprofd shell_test_data_file:file { no_w_file_perms no_x_file_perms };
-neverallow { domain -shell -init -adbd } shell_test_data_file:sock_file *;
+neverallow { domain -shell -init -adbd -recovery } shell_test_data_file:sock_file *;
 
 # Only the init property service should write to /data/property and /dev/__properties__
 neverallow { domain -init } property_data_file:dir no_w_dir_perms;
@@ -781,6 +781,7 @@ neverallow {
     domain
     with_asan(`-asan_extract')
     recovery_only(`userdebug_or_eng(`-fastbootd')')
+    -recovery
     userdebug_or_eng(`-kernel')
     userdebug_or_eng(`-overlay_remounter')
     -update_engine
@@ -1075,6 +1076,7 @@ full_treble_only(`
     -appdomain # TODO(b/34980020) remove exemption for appdomain
     -data_between_core_and_vendor_violators
     -init
+    -recovery
     -vold_prepare_subdirs
     -crosvm
   } {
@@ -1095,6 +1097,7 @@ full_treble_only(`
     -appdomain # TODO(b/34980020) remove exemption for appdomain
     -data_between_core_and_vendor_violators
     -init
+    -recovery
     -vold_prepare_subdirs
     } {
       data_file_type
@@ -1113,6 +1116,7 @@ full_treble_only(`
     -appdomain # TODO(b/34980020) remove exemption for appdomain
     -coredomain
     -data_between_core_and_vendor_violators # TODO(b/34980020) Remove once all violators have been cleaned up
+    -recovery
     -vendor_init
   } {
     core_data_file_type
@@ -1137,6 +1141,7 @@ full_treble_only(`
     -appdomain # TODO(b/34980020) remove exemption for appdomain
     -coredomain
     -data_between_core_and_vendor_violators
+    -recovery
     -vendor_init
   } {
     core_data_file_type
@@ -1169,6 +1174,7 @@ full_treble_only(`
     -appdomain # TODO(b/34980020) remove exemption for appdomain
     -coredomain
     -data_between_core_and_vendor_violators # TODO(b/34980020) Remove once all violators have been cleaned up
+    -recovery
     } {
       system_data_file # default label for files on /data. Covered below
     }:dir ~{ getattr search };
@@ -1340,7 +1346,8 @@ neverallow { domain -dumpstate -incidentd -system_server } tombstoned_intercept_
 neverallow { domain -dumpstate -incidentd -system_server } tombstoned_intercept_socket:unix_stream_socket connectto;
 
 # Never allow anyone but system_server to read heapdumps in /data/system/heapdump.
-neverallow { domain -init -system_server } heapdump_data_file:file read;
+# Recovery is exempted read-only so full /data backups can copy existing files.
+neverallow { domain -init -system_server -recovery } heapdump_data_file:file read;
 
 # Android does not support System V IPCs.
 #
@@ -1424,6 +1431,7 @@ neverallow {
   -init
   -toolbox # TODO(b/141108496) We want to remove toolbox
   -installd # for relabelfrom and unlink, check for this in explicit neverallow
+  -recovery
   -vold_prepare_subdirs # For unlink
   -update_engine
   with_asan(`-asan_extract')
@@ -1489,6 +1497,7 @@ neverallow {
   -appdomain
   -artd
   -installd
+  -recovery
 } { app_data_file privapp_data_file }:lnk_file read;
 
 # servicemanager and vndservicemanager are the only processes which handle the
@@ -1599,6 +1608,7 @@ userdebug_or_eng(`
 neverallow {
   coredomain
   -init
+  -recovery
   -ueventd
   -vold
   -system_writes_mnt_vendor_violators
@@ -1710,12 +1720,14 @@ neverallow {
   domain
   -init
   -system_server
+  -recovery
   userdebug_or_eng(`-dumpstate')
 } dropbox_data_file:dir *;
 neverallow {
   domain
   -init
   -system_server
+  -recovery
   userdebug_or_eng(`-dumpstate')
 } dropbox_data_file:file ~{ getattr read };
 
@@ -1751,6 +1763,7 @@ neverallow {
   -artd # compile secondary dex files
   -installd
   -profman
+  -recovery
   -rs # spawned by appdomain, so carryover the exception above
   -runas
   -system_server
@@ -1795,6 +1808,7 @@ neverallow {
   -appdomain
   -artd # compile secondary dex files
   -installd
+  -recovery
   -rs # spawned by appdomain, so carryover the exception above
 } {
   privapp_data_file
@@ -1819,6 +1833,7 @@ neverallow {
   -app_zygote
   -artd # compile secondary dex files
   -installd
+  -recovery
   -rs # spawned by appdomain, so carryover the exception above
 } {
   privapp_data_file
@@ -1868,6 +1883,7 @@ neverallow {
   -apexd
   -installd
   -priv_app
+  -recovery
   -virtualizationmanager
   -update_provider # WARNING: USING THIS ATTRIBUTE WILL CAUSE CTS TO FAIL!
 } staging_data_file:dir *;
@@ -1881,6 +1897,7 @@ neverallow {
   -kernel
   -installd
   -priv_app
+  -recovery
   -shell
   -virtualizationmanager
   -crosvm
@@ -1976,6 +1993,7 @@ neverallow {
   # others
   -apexd
   -init
+  -recovery
   -vold_prepare_subdirs
 } apex_art_data_file:file no_w_file_perms;
 
@@ -1989,6 +2007,7 @@ neverallow {
   # others
   -apexd
   -init
+  -recovery
   -vold_prepare_subdirs
 } apex_art_data_file:dir no_w_dir_perms;
 
@@ -2308,6 +2327,7 @@ neverallow {
   -artd # compile secondary dex files
   -system_server #populate com.android.providers.settings/databases/settings.db.
   -installd # creation of app sandbox
+  -recovery
   -traced_probes # resolve inodes for i/o tracing.
                  # only needs open and read, the rest is neverallow in
                  # traced_probes.te.
@@ -2324,7 +2344,8 @@ neverallow { domain -init } mtectrl:process { dyntransition transition };
 neverallow { domain -init } kcmdlinectrl:process { dyntransition transition };
 
 # For now, don't allow processes other than gmscore to access /data/misc_ce/<userid>/checkin
-neverallow { domain -gmscore_app -init -vold_prepare_subdirs } checkin_data_file:{dir file} *;
+# Recovery is exempted read-only for decrypted /data backups.
+neverallow { domain -gmscore_app -init -vold_prepare_subdirs -recovery } checkin_data_file:{dir file} *;
 
 neverallow { domain -dexopt_chroot_setup -init } proc:{ file dir } mounton;
 neverallow { domain -dexopt_chroot_setup -init -zygote } proc_type:{ file dir } mounton;

@@ -574,6 +574,7 @@ neverallow { domain -shell -init -dumpstate } perf_drop_caches_prop:file read;
 neverallow {
   domain
   -shell
+  -recovery
   userdebug_or_eng(`-uncrypt')
   -installd
 } shell_data_file:lnk_file read;
@@ -592,6 +593,7 @@ neverallow {
   -artd
   -dumpstate
   -installd
+  -recovery
   userdebug_or_eng(`-uncrypt')
   userdebug_or_eng(`-virtualizationmanager')
   userdebug_or_eng(`-virtualizationservice')
@@ -630,6 +632,7 @@ neverallow {
   -installd
   -simpleperf_app_runner
   -system_server # why?
+  -recovery
   userdebug_or_eng(`-uncrypt')
 } shell_data_file:dir open;
 
@@ -647,6 +650,7 @@ neverallow {
   -installd
   -simpleperf_app_runner
   -system_server # why?
+  -recovery
   userdebug_or_eng(`-uncrypt')
   userdebug_or_eng(`-virtualizationmanager')
   userdebug_or_eng(`-crosvm')

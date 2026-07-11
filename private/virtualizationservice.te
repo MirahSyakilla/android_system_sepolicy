@@ -134,6 +134,7 @@ neverallow {
 neverallow {
   domain
   -init
+  -recovery
   -virtualizationmanager
   -virtualizationservice
 } virtualizationservice_data_file:file { open create };

@@ -208,11 +208,147 @@ neverallow recovery {
    data_file_type
    -cache_file
    -cache_recovery_file
+   # Lisa's signed recovery must be able to write backup/rescue targets after
+   # FBE unlock. Keep this scoped to storage, root tooling, and system FBE/misc
+   # state instead of allowing recovery to write arbitrary app data.
+   -media_rw_data_file
+   -adb_data_file
+   -system_data_file
+   -unencrypted_data_file
+   -vold_data_file
+   -accessibility_trace_data_file
+   -adb_keys_file
+   -appcompat_data_file
+   -audio_data_file
+   -audiohal_data_file
+   -audioserver_data_file
+   -bluetooth_data_file
+   -bluetooth_logs_data_file
+   -bootanim_data_file
+   -bootstat_data_file
+   -boottrace_data_file
+   -camera_data_file
+   -connectivityblob_data_file
+   -credstore_data_file
+   -dhcp_data_file
+   -dmesgd_data_file
+   -emergency_data_file
+   -gatekeeper_data_file
+   -incident_data_file
+   -install_data_file
+   -keychain_data_file
+   -keystore_data_file
+   -mainline_supplicant_data_file
+   -media_data_file
+   -method_trace_data_file
+   -misc_logd_file
+   -misc_user_data_file
+   -net_data_file
+   -network_watchlist_data_file
+   -nfc_logs_data_file
+   -odrefresh_data_file
+   -odsign_data_file
+   -odsign_metrics_file
+   -perfetto_configs_data_file
+   -perfetto_traces_bugreport_data_file
+   -perfetto_traces_data_file
+   -perfetto_traces_profiling_data_file
+   -prereboot_data_file
+   -profcollectd_data_file
+   -profman_dump_data_file
+   -radio_core_data_file
+   -radio_data_file
+   -recovery_data_file
+   -sdk_sandbox_data_file
+   -shared_relro_file
+   -snapuserd_log_data_file
+   -snapshotctl_log_data_file
+   -stats_config_data_file
+   -stats_data_file
+   -surfaceflinger_data_file
+   -systemkeys_data_file
+   -textclassifier_data_file
+   -update_engine_data_file
+   -update_engine_log_data_file
+   -uprobestats_configs_data_file
+   -user_profile_data_file
+   -user_profile_root_file
+   -virtualizationservice_data_file
+   -vpn_data_file
+   -wifi_data_file
+   -wm_trace_data_file
   with_native_coverage(`-method_trace_data_file')
 }:file { no_w_file_perms no_x_file_perms };
 neverallow recovery {
    data_file_type
    -cache_file
    -cache_recovery_file
+   # See the file-class exception above.
+   -media_rw_data_file
+   -adb_data_file
+   -system_data_file
+   -unencrypted_data_file
+   -vold_data_file
+   -accessibility_trace_data_file
+   -adb_keys_file
+   -appcompat_data_file
+   -audio_data_file
+   -audiohal_data_file
+   -audioserver_data_file
+   -bluetooth_data_file
+   -bluetooth_logs_data_file
+   -bootanim_data_file
+   -bootstat_data_file
+   -boottrace_data_file
+   -camera_data_file
+   -connectivityblob_data_file
+   -credstore_data_file
+   -dhcp_data_file
+   -dmesgd_data_file
+   -emergency_data_file
+   -gatekeeper_data_file
+   -incident_data_file
+   -install_data_file
+   -keychain_data_file
+   -keystore_data_file
+   -mainline_supplicant_data_file
+   -media_data_file
+   -method_trace_data_file
+   -misc_logd_file
+   -misc_user_data_file
+   -net_data_file
+   -network_watchlist_data_file
+   -nfc_logs_data_file
+   -odrefresh_data_file
+   -odsign_data_file
+   -odsign_metrics_file
+   -perfetto_configs_data_file
+   -perfetto_traces_bugreport_data_file
+   -perfetto_traces_data_file
+   -perfetto_traces_profiling_data_file
+   -prereboot_data_file
+   -profcollectd_data_file
+   -profman_dump_data_file
+   -radio_core_data_file
+   -radio_data_file
+   -recovery_data_file
+   -sdk_sandbox_data_file
+   -shared_relro_file
+   -snapuserd_log_data_file
+   -snapshotctl_log_data_file
+   -stats_config_data_file
+   -stats_data_file
+   -surfaceflinger_data_file
+   -systemkeys_data_file
+   -textclassifier_data_file
+   -update_engine_data_file
+   -update_engine_log_data_file
+   -uprobestats_configs_data_file
+   -user_profile_data_file
+   -user_profile_root_file
+   -virtualizationservice_data_file
+   -vpn_data_file
+   -wifi_data_file
+   -wm_trace_data_file
   with_native_coverage(`-method_trace_data_file')
 }:dir no_w_dir_perms;

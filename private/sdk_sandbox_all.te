@@ -92,6 +92,7 @@ neverallow {
     domain
     -init
     -installd
+    -recovery
     -sdk_sandbox_all
     -system_server
     -vold_prepare_subdirs
@@ -112,6 +113,7 @@ neverallow {
     domain
     -init
     -installd
+    -recovery
     -sdk_sandbox_all
     -system_server
     -vold_prepare_subdirs
@@ -122,7 +124,7 @@ neverallow {
 neverallow sdk_sandbox_all sdk_sandbox_system_data_file:dir ~{ getattr search };
 
 # Only dirs should be created at sdk_sandbox_all_system_data_file level
-neverallow { domain -init } sdk_sandbox_system_data_file:file *;
+neverallow { domain -init -recovery } sdk_sandbox_system_data_file:file *;
 
 # Restrict unix stream sockets for IPC.
 neverallow sdk_sandbox_all {

@@ -419,11 +419,13 @@ neverallowxperm {
 neverallowxperm {
   domain
   -vold
+  -recovery
 } data_file_type:dir ioctl { FS_IOC_ADD_ENCRYPTION_KEY FS_IOC_REMOVE_ENCRYPTION_KEY FS_IOC_GET_ENCRYPTION_KEY_STATUS };
 
 neverallow {
     domain
     -vold
+    -recovery
     -vold_prepare_subdirs
 } vold_data_file:dir ~{ open create read getattr setattr search relabelfrom relabelto ioctl };
 
@@ -431,6 +433,7 @@ neverallow {
     domain
     -init
     -vold
+    -recovery
     -vold_prepare_subdirs
 } vold_data_file:dir *;
 
@@ -438,6 +441,7 @@ neverallow {
     domain
     -apexd
     -init
+    -recovery
     -vold
 } vold_metadata_file:dir *;
 
@@ -445,6 +449,7 @@ neverallow {
     domain
     -kernel
     -vold
+    -recovery
     -vold_prepare_subdirs
 } vold_data_file:notdevfile_class_set ~{ relabelto getattr };
 
@@ -452,6 +457,7 @@ neverallow {
     domain
     -apexd
     -init
+    -recovery
     -vold
     -vold_prepare_subdirs
 } vold_metadata_file:notdevfile_class_set ~{ relabelto getattr };
@@ -462,8 +468,19 @@ neverallow {
     -init
     -kernel
     -vold
+    -recovery
     -vold_prepare_subdirs
-} { vold_data_file vold_metadata_file }:notdevfile_class_set *;
+} vold_data_file:notdevfile_class_set *;
+
+neverallow {
+    domain
+    -apexd
+    -init
+    -kernel
+    -recovery
+    -vold
+    -vold_prepare_subdirs
+} vold_metadata_file:notdevfile_class_set *;
 
 neverallow { domain -vold -init } restorecon_prop:property_service set;
 
@@ -482,6 +499,6 @@ neverallow vold {
 }:binder call;
 
 neverallow vold fsck_exec:file execute_no_trans;
-neverallow { domain -init } vold:process { transition dyntransition };
+neverallow { domain -init -recovery } vold:process { transition dyntransition };
 neverallow vold *:process ptrace;
 neverallow vold *:rawip_socket *;

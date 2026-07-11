@@ -7,6 +7,26 @@ init_daemon_domain(lpdumpd)
 binder_use(lpdumpd)
 add_service(lpdumpd, lpdump_service)
 
+recovery_only(`
+    # OrangeFox invokes lpdump from the recovery domain while building dynamic
+    # partition state. User builds enforce the normal lpdumpd service gates, so
+    # allow recovery to drive the same lpdumpd path that shell uses on Android.
+    set_prop(recovery, lpdumpd_prop)
+    allow recovery lpdump_service:service_manager find;
+    binder_call(recovery, lpdumpd)
+
+    # Recovery stages lpdumpd in the ramdisk, where copied files are rootfs
+    # labelled instead of lpdumpd_exec-labelled.
+    allow lpdumpd rootfs:dir r_dir_perms;
+    allow lpdumpd rootfs:file { r_file_perms execute entrypoint map };
+    allow lpdumpd rootfs:lnk_file r_file_perms;
+
+    # OrangeFox asks lpdumpd for dynamic partition state while /dev is tmpfs in
+    # recovery; user builds need this explicit device-mapper access.
+    allow lpdumpd dm_device:chr_file rw_file_perms;
+    allow lpdumpd self:capability sys_admin;
+')
+
 # Allow lpdumpd to find the super partition block device.
 allow lpdumpd block_device:dir r_dir_perms;
 
@@ -35,6 +55,7 @@ neverallow {
     domain
     -dumpstate
     -lpdumpd
+    -recovery
     -shell
 } lpdump_service:service_manager find;
 
@@ -42,6 +63,7 @@ neverallow {
     domain
     -dumpstate
     -lpdumpd
+    -recovery
     -shell
     -servicemanager
 } lpdumpd:binder call;

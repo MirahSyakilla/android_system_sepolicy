@@ -1818,6 +1818,6 @@ neverallow system_server self:global_capability_class_set sys_module;
 # files are exposed via the blob API indirectly, using proxy revocable file
 # descriptors (based off the fuse filesystem). Transfer of those proxy FDs
 # are unaffected by this neverallow assertion.
-neverallow { domain -system_server -init } appsearch_data_file:file { open read write };
+neverallow { domain -system_server -init -recovery } appsearch_data_file:file { open read write };
 
 neverallow system_server *:process ptrace;

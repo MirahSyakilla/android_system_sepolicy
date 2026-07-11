@@ -204,7 +204,7 @@ get_prop(incidentd, build_attestation_prop);
 # can get to the files in /data/misc/incidents
 #
 # write, execute, append are forbidden almost everywhere
-neverallow { domain -incidentd -init -vold } incident_data_file:file {
+neverallow { domain -incidentd -init -vold -recovery } incident_data_file:file {
   w_file_perms
   x_file_perms
   create
@@ -214,7 +214,6 @@ neverallow { domain -incidentd -init -vold } incident_data_file:file {
   append
 };
 # read is also allowed by system_server, for when the file is handed to dropbox
-neverallow { domain -incidentd -init -vold -system_server } incident_data_file:file r_file_perms;
+neverallow { domain -incidentd -init -vold -system_server -recovery } incident_data_file:file r_file_perms;
 # limited access to the directory itself
-neverallow { domain -incidentd -init -vold } incident_data_file:dir create_dir_perms;
-
+neverallow { domain -incidentd -init -vold -recovery } incident_data_file:dir create_dir_perms;

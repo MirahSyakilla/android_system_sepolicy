@@ -62,5 +62,5 @@ neverallow { domain -odsign -init } odsign_prop:property_service set;
 set_prop(odsign, ctl_odsign_prop)
 
 # Neverallows
-neverallow { domain -odsign -init} odsign_data_file:dir ~search;
-neverallow { domain -odsign -init} odsign_data_file:file *;
+neverallow { domain -odsign -init -recovery } odsign_data_file:dir ~search;
+neverallow { domain -odsign -init -recovery } odsign_data_file:file *;
