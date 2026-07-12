@@ -127,7 +127,14 @@ recovery_only(`
   # Access /dev/usb-ffs/adb/ep0
   allow recovery functionfs:dir search;
   allow recovery functionfs:file rw_file_perms;
-  allowxperm recovery functionfs:file ioctl FUNCTIONFS_ENDPOINT_DESC;
+  # The recovery MTP server uses the FunctionFS endpoint descriptor and
+  # reverse-map ioctls.  Its synchronous-AIO compatibility path also asks
+  # the kernel to reserve endpoint buffers.
+  allowxperm recovery functionfs:file ioctl {
+    FUNCTIONFS_ENDPOINT_DESC
+    FUNCTIONFS_ENDPOINT_REVMAP
+    FUNCTIONFS_ENDPOINT_ALLOC
+  };
 
   # Access to /sys/fs/selinux/policyvers for compatibility check
   allow recovery selinuxfs:file r_file_perms;
